@@ -1265,7 +1265,10 @@ impl<S: WbcStack> Walker<S> {
             robot.predict(obs.estimate, self.qdd_hist.iter().skip(skip), k.dt, wcfg.wbc.sense_pred_vel_only)
         });
         let estimate = predicted.as_ref().unwrap_or(obs.estimate);
-        let state = robot.assemble(estimate);
+        let mut state = robot.assemble(estimate);
+        // COM_BIAS_X / _Y (the doc on the config field).
+        state.com.x += wcfg.wbc.com_bias_fixed[0];
+        state.com.y += wcfg.wbc.com_bias_fixed[1];
         let obs = &TickObs {
             tick: obs.tick,
             state: &state,

@@ -81,6 +81,7 @@ impl Config {
                 sense_pred_auto_tau: 0.5,
                 sense_pred_dither: 1.0,
                 sense_pred_dither_t: 0.0,
+                com_bias_fixed: [0.0, 0.0],
                 f_max_scale: 2.3,
                 f_max: None,
                 eom_hard: true,
@@ -769,6 +770,19 @@ pub struct WbcConfig {
     /// this time and the delay found is held (a delay is the hardware's;
     /// the dither costs a little all the time). 0 = never stop.
     pub sense_pred_dither_t: f64,
+    /// `COM_BIAS_X` / `COM_BIAS_Y` [m]: a fixed offset added to the CoM the
+    /// walker reads (11-28). Default 0. The backward push re-plan
+    /// (`PUSH_REPLAN`) reads only a lag behind the plan and cuts the step
+    /// each time it fires, so a steady lag turns a run into marching in
+    /// place: kyo46rs running with an unmodelled 1 kg payload lagged -18 mm
+    /// at each touchdown, projected to a 7 cm shorter step, 20 % of the
+    /// commanded speed (-3 mm here took the unloaded run to 18 of 48 under
+    /// 40 %). +6 mm: 97 %, bumps 58 -> 88 %, all 1008 of the battery kept.
+    /// The offset it needs is not the CoM's true offset (estimated from the
+    /// momentum balance at -2 mm, which made it worse), and an integral of
+    /// the DCM error in its place wound up (the lag is in speed, not
+    /// position) and lost 217 of 1008.
+    pub com_bias_fixed: [f64; 2],
     /// `F_MAX_SCALE` [body weights] and `F_MAX` [N] per foot. None = the
     /// scale x body weight ([`WbcConfig::f_max_per_foot`]).
     pub f_max_scale: f64,

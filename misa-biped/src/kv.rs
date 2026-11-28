@@ -149,6 +149,7 @@ pub fn config_over_kv(base: Option<Config>, prof: &Profile, get: &dyn Fn(&str) -
             sense_pred_auto_tau: num("SENSE_PRED_AUTO_TAU", d.sense_pred_auto_tau).max(1e-3),
             sense_pred_dither: num("SENSE_PRED_DITHER", d.sense_pred_dither).max(0.0),
             sense_pred_dither_t: num("SENSE_PRED_DITHER_T", d.sense_pred_dither_t).max(0.0),
+            com_bias_fixed: [num("COM_BIAS_X", d.com_bias_fixed[0]), num("COM_BIAS_Y", d.com_bias_fixed[1])],
             f_max_scale: num("F_MAX_SCALE", d.f_max_scale),
             f_max: opt("F_MAX").or(d.f_max),
             eom_hard: flag("EOM_HARD", d.eom_hard),
